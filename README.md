@@ -106,9 +106,7 @@ Configuration and testing evidence is available in the [screenshots folder](scre
 This is an educational hands-on lab, not a production IAM deployment. The scripts demonstrate core lifecycle operations but do not yet implement transactional rollback or enterprise-grade safeguards.
 
 ## Author
-**Edsel Edward**
+**Edsel Glen Edward**
 
 Computer Information Systems Student at Monroe University  
-Focus: Identity and Access Management (IAM) and Cybersecurity
-Computer Information Systems Student  
 Focus: Identity and Access Management (IAM) and Cybersecurity
