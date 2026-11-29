@@ -1,69 +1,114 @@
-# Active Directory & IAM Lab
+# Active Directory & IAM Automation Lab
 
-A hands-on Identity and Access Management (IAM) portfolio project built using Windows Server 2022, Windows 11 Pro, and Oracle VirtualBox.
+A hands-on Identity and Access Management (IAM) lab built using Windows Server 2022, Active Directory Domain Services, Windows 11 Pro, and PowerShell.
 
-## Project Overview
+This project demonstrates how user identities, departmental access, and employee lifecycle processes can be managed and automated in an Active Directory environment.
 
-This project demonstrates the implementation of a small enterprise-style Active Directory environment, focusing on centralized identity management, role-based access control, and departmental resource security.
+## Project Objectives
 
-The lab provides a foundation for exploring practical IAM administration and security automation.
+- Build and configure an Active Directory domain.
+- Organize users and resources using Organizational Units.
+- Implement role-based access using security groups.
+- Apply the AGDLP group nesting model.
+- Configure departmental file access permissions.
+- Automate Joiner, Mover, and Leaver (JML) processes using PowerShell.
+- Implement basic IAM audit logging.
 
-## Technologies Used
+## Lab Environment
 
-- Windows Server 2022
-- Windows 11 Pro
-- Active Directory Domain Services (AD DS)
-- DNS
-- Group Policy
-- PowerShell (planned automation)
-- Oracle VirtualBox 7.2.16
-- SMB File Sharing
-- NTFS Permissions
+| Component | Configuration |
+|---|---|
+| Domain Controller | Windows Server 2022 |
+| Client Machine | Windows 11 Pro |
+| Domain | `edwardtech.local` |
+| Virtualization | Oracle VirtualBox |
+| Network | Isolated Internal Network |
+| Automation | PowerShell |
+| Directory Service | Active Directory Domain Services |
 
-## Implemented Features
+## Active Directory Configuration
 
-- Deployed a Windows Server 2022 domain controller.
-- Created the `edwardtech.local` Active Directory domain.
-- Configured Organizational Units for departmental separation.
-- Created and managed domain user accounts.
-- Implemented Global and Domain Local Security Groups.
-- Applied the AGDLP access control model.
-- Configured SMB file sharing and NTFS permissions.
-- Tested authorized and unauthorized departmental access.
-- Joined a Windows 11 Pro client to the domain.
-- Created VirtualBox snapshots to preserve the working environment.
+The lab includes:
 
-## Access Control Testing
+- IT, Human Resources, and Finance Organizational Units.
+- Departmental Global Security Groups.
+- Domain Local Security Groups.
+- AGDLP group nesting.
+- Departmental file shares and NTFS permissions.
+- Domain-joined Windows 11 client.
 
-The following access restrictions were successfully tested:
+## IAM Lifecycle Automation
 
-| User | IT | HR | Finance |
-|---|---|---|---|
-| John Smith | Allowed | Denied | Denied |
-| Sarah James | Denied | Allowed | Denied |
-| Michael Brown | Denied | Denied | Allowed |
+PowerShell scripts automate the three main stages of the employee identity lifecycle.
+
+| Lifecycle Stage | Script | Function |
+|---|---|---|
+| Joiner | `New-Employee.ps1` | Creates accounts and assigns departmental access. |
+| Mover | `Move-Employee.ps1` | Updates employee details, group membership, and OU placement. |
+| Leaver | `Disable-Employee.ps1` | Disables accounts and removes departmental access. |
+| Audit Logging | `Write-IAMLog.ps1` | Records IAM actions and operation statuses. |
+
+All three lifecycle processes were tested using fictional employee accounts in the isolated lab.
+
+## Access Control Validation
+
+Departmental access was tested using separate IT, HR, and Finance accounts.
+
+The tests confirmed that:
+
+- IT users could access IT resources but not HR or Finance resources.
+- HR users could access HR resources but not IT or Finance resources.
+- Finance users could access Finance resources but not IT or HR resources.
 
 ## Repository Structure
 
 ```text
 active-directory-iam-lab/
-│
 ├── documentation/
-│   └── baseline-configuration.md
-│
+│   ├── baseline-configuration.md
+│   └── iam-lifecycle-automation.md
+├── screenshots/
+├── scripts/
+│   ├── New-Employee.ps1
+│   ├── Move-Employee.ps1
+│   ├── Disable-Employee.ps1
+│   ├── Write-IAMLog.ps1
+│   └── README.md
 └── README.md
 ```
 
-## Planned Enhancements
+## Documentation
 
-- PowerShell Joiner-Mover-Leaver (JML) identity lifecycle automation.
-- Least-privilege administration and delegated access.
-- Group Policy security configurations.
-- Advanced Active Directory auditing and event monitoring.
-- Future Microsoft Entra ID hybrid identity exploration.
+- [Baseline Configuration](documentation/baseline-configuration.md)
+- [IAM Lifecycle Automation](documentation/iam-lifecycle-automation.md)
+- [PowerShell Automation Scripts](scripts/README.md)
 
-## Project Objective
+## Screenshots
 
-The objective is to develop practical experience in Identity and Access Management, Active Directory administration, access control, and security operations through hands-on implementation and documentation.
+Configuration and testing evidence is available in the [screenshots folder](screenshots/).
 
-**Project Status:** Baseline implementation completed. IAM enhancements in progress.
+## Skills Demonstrated
+
+- Active Directory administration
+- Identity and Access Management
+- User provisioning and deprovisioning
+- Joiner, Mover, and Leaver lifecycle management
+- Role-based access control concepts
+- AGDLP group nesting
+- Organizational Unit administration
+- NTFS permissions
+- PowerShell scripting and automation
+- IAM audit logging
+- Access control validation
+
+## Project Scope
+
+This is an educational hands-on lab, not a production IAM deployment. The scripts demonstrate core lifecycle operations but do not yet implement transactional rollback or enterprise-grade safeguards.
+
+## Author
+**Edsel Edward**
+
+Computer Information Systems Student at Monroe University  
+Focus: Identity and Access Management (IAM) and Cybersecurity
+Computer Information Systems Student  
+Focus: Identity and Access Management (IAM) and Cybersecurity
